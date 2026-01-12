@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Me-API Playground</title>
+</head>
+<body>
+
+<h2>My Profile</h2>
+<pre id="profile"></pre>
+
+<h3>Skills</h3>
+<ul id="skills"></ul>
+
+<h3>Search Projects by Skill</h3>
+<input id="skillInput" placeholder="e.g. python" />
+<button onclick="search()">Search</button>
+
+<pre id="projects"></pre>
+
+<script>
+const API = "http://localhost:3000";
+
+// profile
+fetch(API + "/profile")
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("profile").textContent =
+      JSON.stringify(data, null, 2);
+  });
+
+// skills
+fetch(API + "/skills/top")
+  .then(res => res.json())
+  .then(data => {
+    const ul = document.getElementById("skills");
+    data.forEach(skill => {
+      const li = document.createElement("li");
+      li.textContent = skill.name;
+      ul.appendChild(li);
+    });
+  });
+
+// search projects
+function search() {
+  const skill = document.getElementById("skillInput").value;
+  fetch(`${API}/projects?skill=${skill}`)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("projects").textContent =
+        JSON.stringify(data, null, 2);
+    });
+}
+</script>
+
+</body>
+</html>
